@@ -58,6 +58,8 @@
 .existing-access.show{display:block}
 .resource-fineprint{font-size:.78rem;color:#756d65;line-height:1.55;margin-top:16px}
 @media (max-width:850px){.resource-hero-grid,.unlock-panel{grid-template-columns:1fr}.resource-preview{max-width:520px;margin:0 auto}.resource-benefit-grid{grid-template-columns:1fr}.resource-hero{padding-top:48px}}
+
+[data-tra-unlock-form][hidden], [data-tra-unlocked][hidden]{display:none!important}
 </style>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -84,7 +86,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
       <p class="resource-kicker">Career tool · Free worksheet</p>
       <h1>The First-Time Manager Worksheet</h1>
       <p class="lede"><strong>A practical plan for your first week managing people.</strong> Fill it in during your first 1:1s to get clear on what you’ve inherited, where your team needs help, what still needs handing over, and what to ask your boss to decide by Friday.</p>
-      <a class="button" href="#get-the-worksheet">Get the free worksheet <span aria-hidden="true">→</span></a>
+      <a class="button" href="#get-resource">Get the free worksheet <span aria-hidden="true">→</span></a>
     </div>
     <div class="resource-preview"><img src="assets/first-time-manager-worksheet-preview.jpg" alt="Preview of The First-Time Manager Worksheet"></div>
   </div>
@@ -103,7 +105,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   </div>
 </section>
 
-<section id="get-the-worksheet" class="unlock-section">
+<section id="get-resource" class="unlock-section">
   <div class="shell unlock-panel">
     <div class="unlock-copy">
       <p class="eyebrow rust">Free resource</p>
@@ -111,19 +113,24 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
       <p>Enter your email to unlock the worksheet. You’ll also receive <em>The Weekly Advantage</em> — practical, experience-backed perspective on career, money, and building a life you’re proud of.</p>
     </div>
     <div class="unlock-card">
-      <form id="resource-unlock-form" novalidate>
-        <label for="resource-email">Email address</label>
-        <input id="resource-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
-        <div class="consent-row">
-          <input id="resource-consent" name="consent" type="checkbox" required>
-          <label for="resource-consent">I agree to receive The Weekly Advantage newsletter by email. If I previously unsubscribed, checking this box will resubscribe me.</label>
-        </div>
-        <button class="button" id="unlock-button" type="submit">Unlock the worksheet</button>
-        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-      </form>
-      <div id="existing-access" class="existing-access">
-        <button class="button button-outline" id="download-again" type="button">Download the worksheet</button>
-      </div>
+      <form class="tra-resource-form" data-tra-unlock-form data-success-page="first-time-manager-worksheet-download.html" novalidate>
+  <label class="tra-field-label" for="tra-resource-email">Email address</label>
+  <input class="tra-email-input" id="tra-resource-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+  <label class="tra-consent">
+    <input type="checkbox" name="consent" required>
+    <span>I agree to receive <strong>The Weekly Advantage newsletter</strong> by email. I can unsubscribe at any time. If I previously unsubscribed, checking this box will resubscribe me.</span>
+  </label>
+  <button class="button tra-resource-submit" type="submit">Get the First-Time Manager Worksheet</button>
+  <p class="tra-form-status" role="status" aria-live="polite"></p>
+  <p class="form-privacy">Your email is used to unlock the TRA resource library and manage your newsletter subscription. See our <a href="privacy.html">Privacy Policy</a>.</p>
+</form>
+<div class="tra-unlocked-panel" data-tra-unlocked hidden>
+  <p class="eyebrow">Resource library unlocked</p>
+  <h3>You already have access.</h3>
+  <p>You’ve unlocked all TRA resources on this browser.</p>
+  <a class="button" href="first-time-manager-worksheet-download.html">Open this resource</a>
+  <a class="text-link dark" href="resources.html">View all resources →</a>
+</div>
       <p class="resource-fineprint">For general educational and informational purposes only. This resource does not provide legal, HR, employment, or other professional advice or guarantee any particular outcome.</p>
     </div>
   </div>
@@ -146,97 +153,6 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
 </div>
 
 <script src="script.js"></script>
-<script>
-window.TRA_GA_ID = "G-91BE4649ZV";
-
-(() => {
-  const WORKER_BASE = 'https://tra-resource-access.twilight-violet-d96b.workers.dev';
-  const RESOURCE_SLUG = 'first-time-manager-worksheet';
-  const FILE_NAME = 'TRA-First-Time-Manager-Worksheet.pdf';
-  const TOKEN_KEY = 'tra_resource_access_token';
-  const form = document.getElementById('resource-unlock-form');
-  const email = document.getElementById('resource-email');
-  const consent = document.getElementById('resource-consent');
-  const status = document.getElementById('form-status');
-  const submit = document.getElementById('unlock-button');
-  const existing = document.getElementById('existing-access');
-  const downloadAgain = document.getElementById('download-again');
-
-  function setStatus(message, type='') {
-    status.textContent = message;
-    status.className = 'form-status' + (type ? ' ' + type : '');
-  }
-
-  function utm(name) {
-    return new URLSearchParams(window.location.search).get(name) || '';
-  }
-
-  async function downloadWithToken(token) {
-    setStatus('Preparing your worksheet…');
-    const response = await fetch(`${WORKER_BASE}/download/${RESOURCE_SLUG}`, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
-    if (response.status === 401 || response.status === 403) {
-      localStorage.removeItem(TOKEN_KEY);
-      existing.classList.remove('show');
-      throw new Error('Your saved access has expired. Enter your email again to unlock the worksheet.');
-    }
-    if (!response.ok) throw new Error('The worksheet could not be downloaded right now. Please try again.');
-    const blob = await response.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = FILE_NAME;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
-    setStatus('Your download should begin automatically.', 'success');
-  }
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!email.checkValidity()) { email.reportValidity(); return; }
-    if (!consent.checked) { setStatus('Please confirm the email consent box to unlock the worksheet.', 'error'); return; }
-
-    submit.disabled = true;
-    submit.textContent = 'Unlocking…';
-    setStatus('');
-
-    try {
-      const response = await fetch(`${WORKER_BASE}/unlock`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: email.value.trim(),
-          consent: true,
-          utm_source: utm('utm_source'),
-          utm_medium: utm('utm_medium'),
-          utm_campaign: utm('utm_campaign')
-        })
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.token) throw new Error(data.error || 'We could not unlock the worksheet. Please check your email and try again.');
-      localStorage.setItem(TOKEN_KEY, data.token);
-      existing.classList.add('show');
-      await downloadWithToken(data.token);
-    } catch (error) {
-      setStatus(error.message || 'Something went wrong. Please try again.', 'error');
-    } finally {
-      submit.disabled = false;
-      submit.textContent = 'Unlock the worksheet';
-    }
-  });
-
-  downloadAgain.addEventListener('click', async () => {
-    const token = localStorage.getItem(TOKEN_KEY);
-    if (!token) { existing.classList.remove('show'); return; }
-    try { await downloadWithToken(token); }
-    catch (error) { setStatus(error.message, 'error'); }
-  });
-
-  if (localStorage.getItem(TOKEN_KEY)) existing.classList.add('show');
-})();
-</script>
+<script>window.TRA_GA_ID="G-91BE4649ZV";</script>
 </body>
 </html>
