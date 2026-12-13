@@ -66,6 +66,17 @@ document.addEventListener('click',(event)=>{
 // Native TRA resource access
 (function initTraResourceAccess(){
   const WORKER="https://tra-resource-access.twilight-violet-d96b.workers.dev";
+  const RESOURCE_FILENAMES={
+  "first-time-manager-worksheet": "TRA_First-Time-Manager-Worksheet.pdf",
+  "career-wins-tracker": "TRA_Career_Wins_Tracker.pdf",
+  "promotion-conversation-planner": "TRA_Promotion_Conversation_Planner.pdf",
+  "burnout-reality-check": "TRA_Burnout_Reality_Check.pdf",
+  "corporate-exit-scorecard": "TRA_Corporate_Exit_Scorecard.pdf",
+  "corporate-exit-runway-calculator": "TRA_Corporate_Exit_Runway_Calculator.xlsx",
+  "market-value-reality-check": "TRA_Market_Value_Reality_Check.pdf",
+  "financial-security-scorecard": "TRA_Financial_Security_Scorecard.pdf",
+  "golden-handcuffs-scorecard": "TRA_Golden_Handcuffs_Scorecard.pdf"
+};
   const TOKEN_KEY='tra-resource-access-token';
   const TOKEN_EXP_KEY='tra-resource-access-exp';
 
@@ -170,6 +181,17 @@ document.addEventListener('click',(event)=>{
       return;
     }
 
+    if(link.getAttribute('aria-disabled')==='true') return;
+    const openPdf=link.target==='_blank' && !link.hasAttribute('download');
+    const pdfWindow=openPdf ? window.open('about:blank','_blank') : null;
+    if(openPdf && !pdfWindow){
+      const p=document.createElement('p');
+      p.className='tra-download-error';
+      p.textContent='Please allow pop-ups to open the PDF, or use the download button.';
+      link.parentElement.appendChild(p);
+      return;
+    }
+    if(pdfWindow) pdfWindow.opener=null;
     const originalText=link.textContent;
     link.setAttribute('aria-disabled','true');
     link.textContent='Preparing download…';
@@ -183,6 +205,7 @@ document.addEventListener('click',(event)=>{
       });
 
       if(response.status===401){
+        if(pdfWindow) pdfWindow.close();
         localStorage.removeItem(TOKEN_KEY);
         localStorage.removeItem(TOKEN_EXP_KEY);
         location.href=landing+'#get-resource';
@@ -196,20 +219,26 @@ document.addEventListener('click',(event)=>{
       const blob=await response.blob();
       const disposition=response.headers.get('Content-Disposition')||'';
       const match=disposition.match(/filename="([^"]+)"/i);
-      const filename=match ? match[1] : slug;
+      const filename=RESOURCE_FILENAMES[slug] || (match ? match[1] : slug+'.pdf');
       const objectUrl=URL.createObjectURL(blob);
-      const a=document.createElement('a');
-      a.href=objectUrl;
-      a.download=filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+      if(openPdf){
+        pdfWindow.location.replace(objectUrl);
+        // Keep the object URL available for the PDF viewer until this page closes.
+      }else{
+        const a=document.createElement('a');
+        a.href=objectUrl;
+        a.download=filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(()=>URL.revokeObjectURL(objectUrl),30000);
+      }
 
       if(typeof gtag==='function'){
         gtag('event','resource_download',{resource:slug});
       }
     }catch(error){
+      if(pdfWindow) pdfWindow.close();
       const p=document.createElement('p');
       p.className='tra-download-error';
       p.textContent=error.message||'The download could not be prepared. Please try again.';
