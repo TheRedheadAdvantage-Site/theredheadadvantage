@@ -2,10 +2,29 @@
 const button=document.querySelector('.menu-toggle');
 const nav=document.querySelector('.site-nav');
 if(button&&nav){
+  const closeMenu=()=>{
+    nav.classList.remove('open');
+    button.setAttribute('aria-expanded','false');
+  };
   button.addEventListener('click',()=>{
     const open=nav.classList.toggle('open');
     button.setAttribute('aria-expanded',String(open));
   });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && nav.classList.contains('open')){
+      closeMenu();
+      button.focus();
+    }
+  });
+  document.addEventListener('focusin',event=>{
+    if(nav.classList.contains('open') && !nav.contains(event.target) && event.target!==button){
+      closeMenu();
+    }
+  });
+  nav.addEventListener('click',event=>{
+    if(event.target.closest('a')) closeMenu();
+  });
+  window.matchMedia('(min-width: 901px)').addEventListener('change',closeMenu);
 }
 
 const CONSENT_KEY='tra-analytics-consent';
@@ -53,9 +72,22 @@ if(saved==='granted'){ setConsent('granted'); }
 else if(saved==='denied'){ setConsent('denied'); }
 else if(banner){ banner.hidden=false; }
 
-accept?.addEventListener('click',()=>setConsent('granted'));
-decline?.addEventListener('click',()=>setConsent('denied'));
-manage?.addEventListener('click',()=>{if(banner) banner.hidden=false;});
+let cookiePreferencesOpened=false;
+function chooseConsent(value){
+  const returnTo= cookiePreferencesOpened ? manage : document.querySelector('.brand');
+  setConsent(value);
+  cookiePreferencesOpened=false;
+  returnTo?.focus();
+}
+accept?.addEventListener('click',()=>chooseConsent('granted'));
+decline?.addEventListener('click',()=>chooseConsent('denied'));
+manage?.addEventListener('click',()=>{
+  if(banner){
+    cookiePreferencesOpened=true;
+    banner.hidden=false;
+    decline?.focus();
+  }
+});
 
 document.addEventListener('click',(event)=>{
   const tracked=event.target.closest('[data-event]');
@@ -114,29 +146,37 @@ document.addEventListener('click',(event)=>{
       unlocked.hidden=false;
     }
 
+    form.addEventListener('input',event=>{
+      if(event.target.matches('input')) event.target.removeAttribute('aria-invalid');
+    });
     form.addEventListener('submit',async(event)=>{
       event.preventDefault();
       const email=form.querySelector('input[name="email"]');
       const consent=form.querySelector('input[name="consent"]');
       const button=form.querySelector('button[type="submit"]');
       const status=form.querySelector('.tra-form-status');
+      if(button.getAttribute('aria-disabled')==='true') return;
       status.classList.remove('is-error');
+      email.removeAttribute('aria-invalid');
+      consent.removeAttribute('aria-invalid');
 
       if(!email.value.trim() || !email.checkValidity()){
         status.textContent='Please enter a valid email address.';
         status.classList.add('is-error');
+        email.setAttribute('aria-invalid','true');
         email.focus();
         return;
       }
       if(!consent.checked){
         status.textContent='Please confirm the email consent to continue.';
         status.classList.add('is-error');
+        consent.setAttribute('aria-invalid','true');
         consent.focus();
         return;
       }
 
       const tracking=currentTracking();
-      button.disabled=true;
+      button.setAttribute('aria-disabled','true');
       status.textContent='Unlocking your resources…';
 
       try{
@@ -162,9 +202,22 @@ document.addEventListener('click',(event)=>{
       }catch(error){
         status.textContent=error.message||'We couldn’t unlock the resource. Please try again.';
         status.classList.add('is-error');
-        button.disabled=false;
+        button.removeAttribute('aria-disabled');
       }
     });
+  }
+
+  // Keep the live region present before any download starts so AT can announce it.
+  const downloadStatus=document.createElement('p');
+  downloadStatus.className='tra-download-status';
+  downloadStatus.setAttribute('role','status');
+  downloadStatus.setAttribute('aria-live','polite');
+  downloadStatus.setAttribute('aria-atomic','true');
+  const firstDownload=document.querySelector('[data-tra-download]');
+  if(firstDownload) firstDownload.parentElement.after(downloadStatus);
+  function announceDownload(message,isError=false){
+    downloadStatus.classList.toggle('is-error',isError);
+    downloadStatus.textContent=message;
   }
 
   document.addEventListener('click',async(event)=>{
@@ -182,22 +235,17 @@ document.addEventListener('click',(event)=>{
     }
 
     if(link.getAttribute('aria-disabled')==='true') return;
+    announceDownload('');
     const openPdf=link.target==='_blank' && !link.hasAttribute('download');
     const pdfWindow=openPdf ? window.open('about:blank','_blank') : null;
     if(openPdf && !pdfWindow){
-      const p=document.createElement('p');
-      p.className='tra-download-error';
-      p.textContent='Please allow pop-ups to open the PDF, or use the download button.';
-      link.parentElement.appendChild(p);
+      announceDownload('Please allow pop-ups to open the PDF, or use the download button.',true);
       return;
     }
     if(pdfWindow) pdfWindow.opener=null;
-    const originalText=link.textContent;
     link.setAttribute('aria-disabled','true');
-    link.textContent='Preparing download…';
-
-    const oldError=document.querySelector('.tra-download-error');
-    if(oldError) oldError.remove();
+    announceDownload('Preparing download. Please wait.');
+    link.classList.add('tra-is-preparing');
 
     try{
       const response=await fetch(WORKER+'/download/'+encodeURIComponent(slug),{
@@ -234,18 +282,16 @@ document.addEventListener('click',(event)=>{
         setTimeout(()=>URL.revokeObjectURL(objectUrl),30000);
       }
 
+      announceDownload(openPdf ? 'The PDF has opened in a new tab.' : 'Your download has started.');
       if(typeof gtag==='function'){
         gtag('event','resource_download',{resource:slug});
       }
     }catch(error){
       if(pdfWindow) pdfWindow.close();
-      const p=document.createElement('p');
-      p.className='tra-download-error';
-      p.textContent=error.message||'The download could not be prepared. Please try again.';
-      link.parentElement.appendChild(p);
+      announceDownload(error.message||'The download could not be prepared. Please try again.',true);
     }finally{
       link.removeAttribute('aria-disabled');
-      link.textContent=originalText;
+      link.classList.remove('tra-is-preparing');
     }
   });
 })();

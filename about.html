@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261224-a11y">
 <title>About Charlotte | The Redhead Advantage</title>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -73,6 +73,16 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="cookie-banner" role="region" aria-labelledby="cookie-title" hidden>
+  <div>
+    <strong id="cookie-title">Your privacy matters</strong>
+    <p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p>
+  </div>
+  <div class="cookie-actions">
+    <button class="button button-outline cookie-decline" type="button">Decline optional tracking</button>
+    <button class="button cookie-accept" type="button">Accept optional tracking</button>
+  </div>
+</div>
 <header class="site-header">
   <div class="shell nav-wrap">
     <a class="brand" href="index.html" aria-label="The Redhead Advantage home">
@@ -81,7 +91,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-navigation">Menu</button>
     <nav id="site-navigation" class="site-nav" aria-label="Primary navigation">
       <a href="index.html">Home</a>
-      <a href="about.html">About</a>
+      <a href="about.html" aria-current="page">About</a>
       <a href="insights.html">Insights</a>
       <a href="resources.html">Resources</a>
       <a href="newsletter.html">The Weekly Advantage</a>
@@ -89,7 +99,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
     </nav>
   </div>
 </header>
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 <section class="about-page-hero shell"><p class="eyebrow">Meet Charlotte</p><h1>Helping ambitious people build better careers, businesses, and financial freedom.</h1><p>Honest, practical perspective for navigating ambition, opportunity, setbacks, and the decisions that shape your future.</p></section>
 <section class="about-experience shell"><div class="portrait-wrap"><img src="assets/charlotte-portrait.png" alt="Portrait of Charlotte, founder of The Redhead Advantage"></div><div class="experience-copy"><p class="eyebrow">The experience behind the advice</p><h2>Built through experience, shaped by perspective.</h2><p><strong>I’m Charlotte, founder of The Redhead Advantage.</strong> I’ve spent my career working across strategy, finance, operations, ecommerce, and international growth. Along the way, I’ve seen how businesses make decisions, how competing priorities get managed, and what it takes to turn a plan into something real.</p><p>The work taught me a lot about how organizations grow. The harder seasons taught me just as much about leading through uncertainty, rethinking what success looks like, and finding a way forward when the original plan changes.</p><p>The Redhead Advantage is where I share both sides of that experience — the professional lessons and the more personal ones — in the practical and honest way I wish someone had shared them with me earlier.</p></div></section>
 <section class="about-qualifications"><div class="shell qualification-grid"><article><strong>13+ Years</strong><p>Across strategy, finance, operations, ecommerce, and supply chain</p></article><article class="financial-card"><strong>Executive Strategy</strong><p>Directed financial strategy for three multi-billion-dollar businesses</p></article><article><strong>Global Experience</strong><p>Across consumer brands, technology, fashion, and international expansion</p></article></div></section>
@@ -128,18 +138,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   </div>
 </footer>
 
-<div class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
-  <div>
-    <strong id="cookie-title">Your privacy matters</strong>
-    <p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p>
-  </div>
-  <div class="cookie-actions">
-    <button class="button button-outline cookie-decline" type="button">Decline optional tracking</button>
-    <button class="button cookie-accept" type="button">Accept optional tracking</button>
-  </div>
-</div>
-
-<script src="script.js"></script>
+<script src="script.js?v=20261224-a11y"></script>
 <script>
 window.TRA_GA_ID = "G-91BE4649ZV";
 </script>

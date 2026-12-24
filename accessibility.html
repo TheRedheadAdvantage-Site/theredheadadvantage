@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261224-a11y">
 <title>Accessibility Statement | The Redhead Advantage</title>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -34,6 +34,16 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="cookie-banner" role="region" aria-labelledby="cookie-title" hidden>
+  <div>
+    <strong id="cookie-title">Your privacy matters</strong>
+    <p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p>
+  </div>
+  <div class="cookie-actions">
+    <button class="button button-outline cookie-decline" type="button">Decline optional tracking</button>
+    <button class="button cookie-accept" type="button">Accept optional tracking</button>
+  </div>
+</div>
 <header class="site-header">
   <div class="shell nav-wrap">
     <a class="brand" href="index.html" aria-label="The Redhead Advantage home">
@@ -50,12 +60,12 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
     </nav>
   </div>
 </header>
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 
-<section class="page-hero shell legal-page"><p class="eyebrow">Legal</p><h1>Accessibility Statement</h1><p class="legal-note">Last updated: August 4, 2026</p>
+<section class="page-hero shell legal-page"><p class="eyebrow">Legal</p><h1>Accessibility Statement</h1><p class="legal-note">Last updated: December 24, 2026</p>
 <p>The Redhead Advantage LLC is committed to making its website usable and accessible to a broad audience.</p>
-<h2>Our efforts</h2><p>We aim to follow recognized accessibility practices, including semantic structure, visible keyboard focus, keyboard-accessible navigation, readable contrast, descriptive alternative text, labeled forms, responsive layouts, and reduced-motion support. Accessibility is an ongoing effort, and no statement or automated test can guarantee that every page, device, assistive technology, or third-party service is fully accessible.</p>
-<h2>Feedback and assistance</h2><p>If you encounter an accessibility barrier or need content in another format, email <a href="mailto:hello@theredheadadvantage.com">hello@theredheadadvantage.com</a> and describe the page, issue, and assistance requested. We will make reasonable efforts to respond and provide access.</p></section>
+<h2>Our efforts</h2><p>Our goal is to work toward the Web Content Accessibility Guidelines (WCAG) 2.2 Level AA. We aim to follow recognized accessibility practices, including semantic structure, visible keyboard focus, keyboard-accessible navigation, readable contrast, descriptive alternative text, labeled forms, responsive layouts, and reduced-motion support. Accessibility is an ongoing effort, and no statement or automated test can guarantee that every page, device, assistive technology, or third-party service is fully accessible.</p>
+<h2>Downloadable resources and third-party services</h2><p>We are reviewing the accessibility of our downloadable documents and the services used for newsletter sign-up and delivery. If a document, form, or feature is difficult to use, please contact us for assistance or an alternative format.</p><h2>Feedback and assistance</h2><p>If you encounter an accessibility barrier or need content in another format, email <a href="mailto:hello@theredheadadvantage.com">hello@theredheadadvantage.com</a> and describe the page, issue, and assistance requested. We will make reasonable efforts to respond and provide access.</p></section>
 
 </main>
 <footer class="footer">
@@ -90,18 +100,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   </div>
 </footer>
 
-<div class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
-  <div>
-    <strong id="cookie-title">Your privacy matters</strong>
-    <p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p>
-  </div>
-  <div class="cookie-actions">
-    <button class="button button-outline cookie-decline" type="button">Decline optional tracking</button>
-    <button class="button cookie-accept" type="button">Accept optional tracking</button>
-  </div>
-</div>
-
-<script src="script.js"></script>
+<script src="script.js?v=20261224-a11y"></script>
 <script>
 window.TRA_GA_ID = "G-91BE4649ZV";
 </script>

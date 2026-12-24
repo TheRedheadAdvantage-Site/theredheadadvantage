@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261224-a11y">
 <title>Contact &amp; Partnerships | The Redhead Advantage</title>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -34,6 +34,16 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="cookie-banner" role="region" aria-labelledby="cookie-title" hidden>
+  <div>
+    <strong id="cookie-title">Your privacy matters</strong>
+    <p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p>
+  </div>
+  <div class="cookie-actions">
+    <button class="button button-outline cookie-decline" type="button">Decline optional tracking</button>
+    <button class="button cookie-accept" type="button">Accept optional tracking</button>
+  </div>
+</div>
 <header class="site-header">
   <div class="shell nav-wrap">
     <a class="brand" href="index.html" aria-label="The Redhead Advantage home">
@@ -46,11 +56,11 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
       <a href="insights.html">Insights</a>
       <a href="resources.html">Resources</a>
       <a href="newsletter.html">The Weekly Advantage</a>
-      <a href="contact.html">Contact</a>
+      <a href="contact.html" aria-current="page">Contact</a>
     </nav>
   </div>
 </header>
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 
 <section class="page-hero shell">
   <p class="eyebrow">Contact</p>
@@ -74,10 +84,10 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   <form class="contact-form" action="https://formsubmit.co/hello@theredheadadvantage.com" method="POST">
     <input type="hidden" name="_subject" value="New website inquiry — The Redhead Advantage">
     <input type="hidden" name="_captcha" value="false">
-    <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off">
-    <label>Name<input name="name" autocomplete="name" required></label>
-    <label>Email<input type="email" name="email" autocomplete="email" required></label>
-    <label>Inquiry type
+    <input type="text" name="_honey" class="honeypot" hidden tabindex="-1" autocomplete="off">
+    <label>Name (required)<input name="name" autocomplete="name" required></label>
+    <label>Email (required)<input type="email" name="email" autocomplete="email" required></label>
+    <label>Inquiry type (required)
       <select name="inquiry_type" required>
         <option value="">Select one</option>
         <option>General inquiry</option>
@@ -89,9 +99,9 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
         <option>Consulting inquiry</option>
       </select>
     </label>
-    <label>Subject<input name="subject" required></label>
-    <label>Message<textarea name="message" rows="7" required></textarea></label>
-    <label class="consent"><input type="checkbox" required><span>I agree that The Redhead Advantage may use the information I submit to respond to this inquiry, as described in the <a href="privacy.html">Privacy Policy</a>.</span></label>
+    <label>Subject (required)<input name="subject" required></label>
+    <label>Message (required)<textarea name="message" rows="7" required></textarea></label>
+    <label class="consent"><input type="checkbox" required><span>I agree that The Redhead Advantage may use the information I submit to respond to this inquiry, as described in the <a href="privacy.html">Privacy Policy</a>. (Required)</span></label>
     <button class="button" type="submit">Send message</button>
   </form>
 </section>
@@ -129,18 +139,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   </div>
 </footer>
 
-<div class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
-  <div>
-    <strong id="cookie-title">Your privacy matters</strong>
-    <p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p>
-  </div>
-  <div class="cookie-actions">
-    <button class="button button-outline cookie-decline" type="button">Decline optional tracking</button>
-    <button class="button cookie-accept" type="button">Accept optional tracking</button>
-  </div>
-</div>
-
-<script src="script.js"></script>
+<script src="script.js?v=20261224-a11y"></script>
 <script>
 window.TRA_GA_ID = "G-91BE4649ZV";
 </script>

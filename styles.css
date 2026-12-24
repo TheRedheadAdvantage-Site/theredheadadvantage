@@ -313,3 +313,73 @@ body{background:var(--warm-ivory)}
   .tra-email-input,.tra-resource-submit{width:100%}
   .tra-consent{grid-template-columns:20px minmax(0,1fr)}
 }
+
+/* Accessibility refinements: preserve the TRA palette, layout and images. */
+html{scroll-padding-top:112px}
+[hidden]{display:none!important}
+:where(main,section)[tabindex="-1"]{outline:none}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{
+  outline:3px solid #1f1f1f!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 6px #fff!important;
+}
+@media(forced-colors:active){
+  :where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid Highlight!important;box-shadow:none!important}
+}
+.skip-link{z-index:2000;max-width:calc(100% - 32px)}
+.site-nav a{min-height:24px;display:inline-flex;align-items:center}
+.site-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:.2em}
+.menu-toggle{border-color:#78695f}
+.site-nav.open{max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain}
+main .text-link,main .article-back,main .article-byline a,main .mvr-download-extra a,main p a:not(.button),
+main li a:not(.button){text-decoration:underline;text-underline-offset:.15em}
+.pillar-card h3{font-size:28px}
+.dark-section .eyebrow,.unlock-section .unlock-copy .eyebrow,.philosophy-section .eyebrow{color:#ef9e80}
+.contact-form input:not([type="checkbox"]),.contact-form textarea,.contact-form select,
+.tra-resource-form .tra-email-input,.unlock-card .tra-resource-form input[type="email"],.signup input{border:1px solid #78695f}
+.tra-resource-form input::placeholder{color:#78695f;opacity:1}
+.tra-consent input,.contact-form .consent input{width:24px;height:24px;accent-color:var(--rust)}
+.tra-resource-form .tra-consent,.contact-form .consent{grid-template-columns:24px minmax(0,1fr)}
+.tra-resource-form .tra-resource-submit[aria-disabled="true"]{cursor:wait}
+[aria-invalid="true"]{border-color:#8a2f20!important}
+.tra-unlocked-panel .text-link.dark{color:#1f1f1f}
+.tra-resource-submit,.subscribe-button,.button{white-space:normal;max-width:100%;text-align:center;overflow-wrap:anywhere}
+button,input,textarea,select{max-width:100%}
+main,footer,.cookie-banner{overflow-wrap:anywhere}
+main :where(.shell,.resource-hero-grid,.resource-signup,.resource-details,.download-card,.confirmation-card,.home-resource-panel,.newsletter-panel,.unlock-panel,.mvr-form-card,.mvr-preview-grid)>*{min-width:0}
+.newsletter-primary,.home-resource-actions .button{min-width:min(260px,100%)}
+.cookie-banner{
+  position:relative;inset:auto;margin:12px auto;width:min(1120px,calc(100% - 28px));
+  z-index:auto;box-shadow:none;
+}
+.cookie-banner>*,.cookie-actions>*{min-width:0}
+.cookie-actions .button{min-height:44px}
+@media(max-width:900px){
+  html{scroll-padding-top:100px}
+  .site-nav.open{max-height:calc(100vh - 92px)}
+  .cookie-banner{flex-direction:column;align-items:stretch}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:0}
+  .site-header{position:relative}
+  .site-nav.open{position:static;max-height:none;overflow:visible;width:100%;padding:12px 0 18px}
+  .nav-wrap{flex-wrap:wrap;gap:12px}
+  .site-nav a{min-height:32px}
+  .newsletter-panel,.confirmation-card,.home-resource-panel{padding:clamp(16px,5vw,28px)!important}
+  .newsletter-primary,.home-resource-actions .button,.download-actions .button{min-width:0}
+  .unlock-card{padding:18px!important}
+  .resource-preview{transform:none!important}
+  .cookie-banner{padding:16px}
+  .cookie-actions{flex-direction:column}
+  .cookie-actions .button{width:100%}
+}
+@media(max-height:500px){
+  html{scroll-padding-top:0}
+  .site-header{position:relative}
+}
+[data-tra-download].tra-is-preparing{cursor:wait}
+.tra-download-status{margin:0;font-size:14px;color:var(--taupe);overflow-wrap:anywhere}
+.tra-download-status:not(:empty){margin:16px 0}
+.tra-download-status.is-error{color:#8a2f20}
+.unlock-card .tra-consent{display:grid;grid-template-columns:24px minmax(0,1fr);margin:0 0 18px}
+.mvr-form-card .tra-unlocked-panel h2{font-size:24px;line-height:1.12;margin:0 0 10px}

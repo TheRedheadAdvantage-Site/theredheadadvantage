@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261224-a11y">
 <title>How to Know If You&#x27;re Underpaid | Free Market Value Check</title>
 <script>
 window.dataLayer=window.dataLayer||[];
@@ -64,6 +64,10 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="cookie-banner" role="region" aria-labelledby="cookie-title" hidden>
+  <div><strong id="cookie-title">Your privacy matters</strong><p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p></div>
+  <div class="cookie-actions"><button class="button button-outline cookie-decline" type="button">Decline optional tracking</button><button class="button cookie-accept" type="button">Accept optional tracking</button></div>
+</div>
 <header class="site-header">
   <div class="shell nav-wrap">
     <a class="brand" href="index.html" aria-label="The Redhead Advantage home"><img src="assets/logo-circle.jpg" alt="The Redhead Advantage"></a>
@@ -79,28 +83,28 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   </div>
 </header>
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 <section class="mvr-hero">
   <div class="shell">
     <div class="mvr-top">
       <p class="eyebrow">Free career resource</p>
       <h1>ARE YOU ACTUALLY UNDERPAID?</h1>
       <p class="lead">Your current salary and job title don’t necessarily tell you what your experience is worth.<br><br>Use this free check to assess your scope, impact, market value and career leverage, and see what I’d investigate before your next salary conversation or job move.</p>
-      <div class="mvr-form-card" id="get-resource">
+      <div class="mvr-form-card" id="get-resource" tabindex="-1">
         <form class="tra-resource-form" data-tra-unlock-form data-success-page="market-value-reality-check-download.html" novalidate>
-  <label class="tra-field-label" for="tra-resource-email">Email address</label>
-  <input class="tra-email-input" id="tra-resource-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+  <label class="tra-field-label" for="tra-resource-email">Email address (required)</label>
+  <input class="tra-email-input" id="tra-resource-email" aria-describedby="tra-form-status" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
   <label class="tra-consent">
-    <input type="checkbox" name="consent" required>
-    <span>I agree to receive <strong>The Weekly Advantage newsletter</strong> by email. I can unsubscribe at any time. If I previously unsubscribed, checking this box will resubscribe me.</span>
+    <input type="checkbox" name="consent" aria-describedby="tra-form-status" required>
+    <span>I agree to receive <strong>The Weekly Advantage newsletter</strong> by email. I can unsubscribe at any time. If I previously unsubscribed, checking this box will resubscribe me. (Required)</span>
   </label>
   <button class="button tra-resource-submit" type="submit">Get My Reality Check</button>
-  <p class="tra-form-status" role="status" aria-live="polite"></p>
+  <p class="tra-form-status" id="tra-form-status" role="status" aria-atomic="true" aria-live="polite"></p>
   <p class="form-privacy">Your email is used to unlock the TRA resource library and manage your newsletter subscription. See our <a href="privacy.html">Privacy Policy</a>.</p>
 </form>
 <div class="tra-unlocked-panel" data-tra-unlocked hidden>
   <p class="eyebrow">Resource library unlocked</p>
-  <h3>You already have access.</h3>
+  <h2>You already have access.</h2>
   <p>You’ve unlocked all TRA resources on this browser.</p>
   <a class="button" href="market-value-reality-check-download.html">Open this resource</a>
   <a class="text-link dark" href="resources.html">View all resources →</a>
@@ -158,10 +162,6 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   </div>
   <div class="shell footer-bottom"><span>© 2026 The Redhead Advantage LLC. All rights reserved.</span></div>
 </footer>
-<div class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
-  <div><strong id="cookie-title">Your privacy matters</strong><p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p></div>
-  <div class="cookie-actions"><button class="button button-outline cookie-decline" type="button">Decline optional tracking</button><button class="button cookie-accept" type="button">Accept optional tracking</button></div>
-</div>
-<script src="script.js"></script>
+<script src="script.js?v=20261224-a11y"></script>
 <script>window.TRA_GA_ID="G-91BE4649ZV";</script>
 </body></html>
