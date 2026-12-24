@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261224-a11y">
 <title>The First-Time Manager Worksheet | The Redhead Advantage</title>
 <style>
 .resource-hero{padding:72px 0 56px;background:#f7f1e8}
@@ -38,7 +38,7 @@
 .resource-benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
 .resource-benefit{padding:26px;border:1px solid #e1d5ca;background:#fbf8f4}
 .resource-benefit span{display:block;color:#a7492e;font-size:.76rem;font-weight:600;letter-spacing:.11em;margin-bottom:8px}
-.resource-benefit h2{font-family:"Playfair Display",serif;font-size:1.35rem;margin:0 0 8px;color:#292521}
+.resource-benefit h3{font-family:"Playfair Display",serif;font-size:1.35rem;margin:0 0 8px;color:#292521}
 .resource-benefit p{margin:0;line-height:1.65;color:#5d554f}
 .unlock-section{padding:70px 0;background:#2c2926;color:#fff}
 .unlock-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.82fr);gap:50px;align-items:start}
@@ -69,6 +69,10 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="cookie-banner" role="region" aria-labelledby="cookie-title" hidden>
+  <div><strong id="cookie-title">Your privacy matters</strong><p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p></div>
+  <div class="cookie-actions"><button class="button button-outline cookie-decline" type="button">Decline optional tracking</button><button class="button cookie-accept" type="button">Accept optional tracking</button></div>
+</div>
 <header class="site-header">
   <div class="shell nav-wrap">
     <a class="brand" href="index.html" aria-label="The Redhead Advantage home"><img src="assets/logo-circle.jpg" alt="The Redhead Advantage"></a>
@@ -79,7 +83,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   </div>
 </header>
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 <section class="resource-hero">
   <div class="shell resource-hero-grid">
     <div>
@@ -97,15 +101,15 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
     <p class="eyebrow">What it helps you do</p>
     <h2 class="section-title">Start managing the job you actually inherited.</h2>
     <div class="resource-benefit-grid">
-      <article class="resource-benefit"><span>01 / WHAT I INHERITED</span><h2>Surface the promises already made.</h2><p>Capture commitments, who is expecting them, and when they are due — including the things agreed before you arrived.</p></article>
-      <article class="resource-benefit"><span>02 / WHAT MY TEAM IS WAITING ON</span><h2>Find where the work is stuck.</h2><p>Identify blockers, who can make the call, and when the answer is actually needed.</p></article>
-      <article class="resource-benefit"><span>03 / WHAT I’M HANDING OVER</span><h2>Stop doing two jobs at once.</h2><p>Track work from your old role that still lands in your inbox and make the handover explicit.</p></article>
-      <article class="resource-benefit"><span>04 / WHAT I NEED FROM MY BOSS</span><h2>Bring decisions, not a pile of problems.</h2><p>Write down what you found, what you recommend, and the specific decision you need from your boss by Friday.</p></article>
+      <article class="resource-benefit"><span>01 / WHAT I INHERITED</span><h3>Surface the promises already made.</h3><p>Capture commitments, who is expecting them, and when they are due — including the things agreed before you arrived.</p></article>
+      <article class="resource-benefit"><span>02 / WHAT MY TEAM IS WAITING ON</span><h3>Find where the work is stuck.</h3><p>Identify blockers, who can make the call, and when the answer is actually needed.</p></article>
+      <article class="resource-benefit"><span>03 / WHAT I’M HANDING OVER</span><h3>Stop doing two jobs at once.</h3><p>Track work from your old role that still lands in your inbox and make the handover explicit.</p></article>
+      <article class="resource-benefit"><span>04 / WHAT I NEED FROM MY BOSS</span><h3>Bring decisions, not a pile of problems.</h3><p>Write down what you found, what you recommend, and the specific decision you need from your boss by Friday.</p></article>
     </div>
   </div>
 </section>
 
-<section id="get-resource" class="unlock-section">
+<section id="get-resource" class="unlock-section" tabindex="-1">
   <div class="shell unlock-panel">
     <div class="unlock-copy">
       <p class="eyebrow rust">Free resource</p>
@@ -114,14 +118,14 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
     </div>
     <div class="unlock-card">
       <form class="tra-resource-form" data-tra-unlock-form data-success-page="first-time-manager-worksheet-download.html" novalidate>
-  <label class="tra-field-label" for="tra-resource-email">Email address</label>
-  <input class="tra-email-input" id="tra-resource-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+  <label class="tra-field-label" for="tra-resource-email">Email address (required)</label>
+  <input class="tra-email-input" id="tra-resource-email" aria-describedby="tra-form-status" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
   <label class="tra-consent">
-    <input type="checkbox" name="consent" required>
-    <span>I agree to receive <strong>The Weekly Advantage newsletter</strong> by email. I can unsubscribe at any time. If I previously unsubscribed, checking this box will resubscribe me.</span>
+    <input type="checkbox" name="consent" aria-describedby="tra-form-status" required>
+    <span>I agree to receive <strong>The Weekly Advantage newsletter</strong> by email. I can unsubscribe at any time. If I previously unsubscribed, checking this box will resubscribe me. (Required)</span>
   </label>
   <button class="button tra-resource-submit" type="submit">Get the First-Time Manager Worksheet</button>
-  <p class="tra-form-status" role="status" aria-live="polite"></p>
+  <p class="tra-form-status" id="tra-form-status" role="status" aria-atomic="true" aria-live="polite"></p>
   <p class="form-privacy">Your email is used to unlock the TRA resource library and manage your newsletter subscription. See our <a href="privacy.html">Privacy Policy</a>.</p>
 </form>
 <div class="tra-unlocked-panel" data-tra-unlocked hidden>
@@ -147,12 +151,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   <div class="shell footer-bottom"><span>© 2026 The Redhead Advantage LLC. All rights reserved.</span><a href="mailto:hello@theredheadadvantage.com">hello@theredheadadvantage.com</a></div>
 </footer>
 
-<div class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
-  <div><strong id="cookie-title">Your privacy matters</strong><p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p></div>
-  <div class="cookie-actions"><button class="button button-outline cookie-decline" type="button">Decline optional tracking</button><button class="button cookie-accept" type="button">Accept optional tracking</button></div>
-</div>
-
-<script src="script.js"></script>
+<script src="script.js?v=20261224-a11y"></script>
 <script>window.TRA_GA_ID="G-91BE4649ZV";</script>
 </body>
 </html>

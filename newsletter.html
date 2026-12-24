@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261224-a11y">
 <title>The Weekly Advantage | Career &amp; Money Newsletter</title>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -34,6 +34,16 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="cookie-banner" role="region" aria-labelledby="cookie-title" hidden>
+  <div>
+    <strong id="cookie-title">Your privacy matters</strong>
+    <p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p>
+  </div>
+  <div class="cookie-actions">
+    <button class="button button-outline cookie-decline" type="button">Decline optional tracking</button>
+    <button class="button cookie-accept" type="button">Accept optional tracking</button>
+  </div>
+</div>
 <header class="site-header">
   <div class="shell nav-wrap">
     <a class="brand" href="index.html" aria-label="The Redhead Advantage home">
@@ -45,13 +55,13 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
       <a href="about.html">About</a>
       <a href="insights.html">Insights</a>
       <a href="resources.html">Resources</a>
-      <a href="newsletter.html">The Weekly Advantage</a>
+      <a href="newsletter.html" aria-current="page">The Weekly Advantage</a>
       <a href="contact.html">Contact</a>
     </nav>
   </div>
 </header>
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 <section class="newsletter-hero">
   <div class="shell newsletter-hero-inner">
     <p class="eyebrow">The Weekly Advantage</p>
@@ -68,7 +78,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   <article><span>02</span><h2>Shaped by real experience</h2><p>Practical lessons drawn from over a decade in strategy, finance, operations, ecommerce, and global businesses.</p></article>
   <article><span>03</span><h2>Made to be useful</h2><p>Ideas you can reflect on, apply, and return to when making important career, business, money, and life decisions.</p></article>
 </section>
-<section id="archive" class="newsletter-archive-section">
+<section id="archive" class="newsletter-archive-section" tabindex="-1">
   <div class="shell newsletter-archive-inner">
     <div class="newsletter-archive-copy">
       <p class="eyebrow">Past editions</p>
@@ -123,18 +133,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   </div>
 </footer>
 
-<div class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
-  <div>
-    <strong id="cookie-title">Your privacy matters</strong>
-    <p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p>
-  </div>
-  <div class="cookie-actions">
-    <button class="button button-outline cookie-decline" type="button">Decline optional tracking</button>
-    <button class="button cookie-accept" type="button">Accept optional tracking</button>
-  </div>
-</div>
-
-<script src="script.js"></script>
+<script src="script.js?v=20261224-a11y"></script>
 <script>
 window.TRA_GA_ID = "G-91BE4649ZV";
 </script>

@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261224-a11y">
 <title>The Redhead Advantage | Career &amp; Money for More Options</title>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -123,6 +123,16 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="cookie-banner" role="region" aria-labelledby="cookie-title" hidden>
+  <div>
+    <strong id="cookie-title">Your privacy matters</strong>
+    <p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p>
+  </div>
+  <div class="cookie-actions">
+    <button class="button button-outline cookie-decline" type="button">Decline optional tracking</button>
+    <button class="button cookie-accept" type="button">Accept optional tracking</button>
+  </div>
+</div>
 <header class="site-header">
   <div class="shell nav-wrap">
     <a class="brand" href="index.html" aria-label="The Redhead Advantage home">
@@ -130,7 +140,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-navigation">Menu</button>
     <nav id="site-navigation" class="site-nav" aria-label="Primary navigation">
-      <a href="index.html">Home</a>
+      <a href="index.html" aria-current="page">Home</a>
       <a href="about.html">About</a>
       <a href="insights.html">Insights</a>
       <a href="resources.html">Resources</a>
@@ -140,7 +150,8 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   </div>
 </header>
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">
+<h1 class="sr-only">The Redhead Advantage</h1>
 <section class="hero-banner" aria-label="The Redhead Advantage brand banner">
   <img src="assets/hero-banner.jpg" alt="The Redhead Advantage: Career, Business, Money, Life. Build a life you're proud of.">
 </section>
@@ -196,7 +207,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
 <section class="section shell">
   <div class="heading-row">
     <div><p class="eyebrow">Latest insights</p><h2>Ideas worth thinking about.</h2></div>
-    <a class="text-link dark" href="insights.html">View all →</a>
+    <a class="text-link dark" href="insights.html">View all insights →</a>
   </div>
   <div class="card-grid">
     <a class="content-card" href="how-to-get-important-work-conversations-in-writing.html"><p class="eyebrow">Career</p><h3>How to get important work conversations in writing</h3><p>When the stakes matter, a short written follow-up can protect clarity without making you look defensive.</p><b>Read or watch →</b></a>
@@ -207,12 +218,12 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
 
 <section class="section shell">
   <p class="eyebrow">The four pillars</p>
-  <h1 class="section-title">Everything you need to build the life you want.</h1>
+  <h2 class="section-title">Everything you need to build the life you want.</h2>
   <div class="pillar-grid">
-    <a class="pillar-card" href="resources.html#career-guides"><span>01</span><h2>Career</h2><p>Growth, leadership, pivots, negotiation, and the choices that compound over time.</p><b>Explore career resources →</b></a>
-    <a class="pillar-card" href="resources.html#business-guides"><span>02</span><h2>Business</h2><p>Strategy, ecommerce, entrepreneurship, operations, and sustainable growth.</p><b>Explore business resources →</b></a>
-    <a class="pillar-card" href="resources.html#money-guides"><span>03</span><h2>Money</h2><p>Clear thinking about income, saving, investing, planning, and freedom.</p><b>Explore money resources →</b></a>
-    <a class="pillar-card" href="resources.html#life-guides"><span>04</span><h2>Life</h2><p>Values, confidence, time, and creating a life that works from the inside out.</p><b>Explore life resources →</b></a>
+    <a class="pillar-card" href="resources.html#career-guides"><span>01</span><h3>Career</h3><p>Growth, leadership, pivots, negotiation, and the choices that compound over time.</p><b>Explore career resources →</b></a>
+    <a class="pillar-card" href="resources.html#business-guides"><span>02</span><h3>Business</h3><p>Strategy, ecommerce, entrepreneurship, operations, and sustainable growth.</p><b>Explore business resources →</b></a>
+    <a class="pillar-card" href="resources.html#money-guides"><span>03</span><h3>Money</h3><p>Clear thinking about income, saving, investing, planning, and freedom.</p><b>Explore money resources →</b></a>
+    <a class="pillar-card" href="resources.html#life-guides"><span>04</span><h3>Life</h3><p>Values, confidence, time, and creating a life that works from the inside out.</p><b>Explore life resources →</b></a>
   </div>
 </section>
 </main>
@@ -249,18 +260,7 @@ gtag('consent','default',{'analytics_storage':'denied','ad_storage':'denied','ad
   </div>
 </footer>
 
-<div class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
-  <div>
-    <strong id="cookie-title">Your privacy matters</strong>
-    <p>We use optional analytics and newsletter attribution to understand how visitors use the site and discover our resources. You can accept or decline this optional tracking.</p>
-  </div>
-  <div class="cookie-actions">
-    <button class="button button-outline cookie-decline" type="button">Decline optional tracking</button>
-    <button class="button cookie-accept" type="button">Accept optional tracking</button>
-  </div>
-</div>
-
-<script src="script.js"></script>
+<script src="script.js?v=20261224-a11y"></script>
 <script>
 window.TRA_GA_ID = "G-91BE4649ZV";
 </script>
